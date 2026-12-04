@@ -1,0 +1,52 @@
+Return-Path: <accounts@brightline-supplies.net>
+Received: from mail.brightline-supplies.net (mail.brightline-supplies.net [91.203.145.12])
+    by mx1.acme-corp.example (Postfix) with ESMTPS id 9F3A2C8815
+    for <accounts.payable@acme-corp.example>; Fri, 15 Aug 2025 16:44:31 +0000 (UTC)
+Authentication-Results: mx1.acme-corp.example;
+    spf=pass smtp.mailfrom=brightline-supplies.net;
+    dkim=none;
+    dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=brightline-supplies.net
+From: "Brightline Supplies - Accounts" <accounts@brightline-supplies.net>
+Reply-To: "Brightline Accounts" <brightline.accounts.dept@gmail.com>
+To: Accounts Payable <accounts.payable@acme-corp.example>
+Subject: Re: FW: Outstanding invoice INV-2025-4471 - updated bank details
+Date: Fri, 15 Aug 2025 16:44:26 +0000
+Message-ID: <INV20254471.brightline@brightline-supplies.net>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="inv_4471_bound"
+
+--inv_4471_bound
+Content-Type: text/plain; charset="utf-8"
+
+Dear Accounts Payable,
+
+Please find attached invoice INV-2025-4471 for GBP 18,430.00, which remains
+outstanding and is now overdue.
+
+Please note our bank details have changed following our move to a new
+banking provider. Kindly update your records and remit payment to the new
+account shown on the attached invoice.
+
+We would be grateful if you could process this payment today. Please keep
+this request between us for now as the finance restructure has not been
+announced publicly.
+
+The attached archive is password protected for security. The password is
+Brightline2025
+
+Kind regards,
+Sandra Petrova
+Accounts Receivable
+Brightline Supplies Ltd
+
+--inv_4471_bound
+Content-Type: application/zip; name="INV-2025-4471.zip"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="INV-2025-4471.zip"
+
+UEsDBAoAAQAAAKdbCVsAAAAAAAAAAAAAAAAWAAAASU5WLTIwMjUtNDQ3MS5wZGYuZXhlU0FN
+UExFLU5PVC1BLVJFQUwtUEFZTE9BRC1URVNUSU5HLU9OTFlQSwECHgMKAAEAAACnWwlbAAAA
+AAAAAAAAAAAAFgAAAAAAAAAAAAAAgAEAAAAASU5WLTIwMjUtNDQ3MS5wZGYuZXhlUEsFBgAA
+AAABAAEARAAAADQAAAAAAA==
+
+--inv_4471_bound--

@@ -1,0 +1,39 @@
+Return-Path: <marcus.oduya@acme-corp.example>
+Received: from mail.acme-corp.example (mail.acme-corp.example [198.51.100.10])
+    by mx1.acme-corp.example (Postfix) with ESMTPS id 3B7E29C441
+    for <priya.raman@acme-corp.example>; Wed, 13 Aug 2025 14:32:11 +0000 (UTC)
+Authentication-Results: mx1.acme-corp.example;
+    spf=pass smtp.mailfrom=acme-corp.example;
+    dkim=pass header.d=acme-corp.example header.s=sel1;
+    dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=acme-corp.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acme-corp.example; s=sel1;
+    t=1756045931; bh=Lq3vX8zPmK2nR7tYbW1cA5dF9gH4jS6uE0oI3pN8xVc=;
+    h=From:To:Subject:Date;
+    b=Rt7yUiOp2LkJhGfDsA9qWeRtYuIoP1aSdFgHjKlZxCvBnM4QwErTyUiOpAsDfGhJ
+From: Marcus Oduya <marcus.oduya@acme-corp.example>
+To: Priya Raman <priya.raman@acme-corp.example>, Dana Whitfield <dana.whitfield@acme-corp.example>
+Cc: Platform Team <platform-team@acme-corp.example>
+Subject: Notes from the Q3 capacity review
+Date: Wed, 13 Aug 2025 14:32:05 +0000
+Message-ID: <CAF9x2mQ8vLpR3nT7yW1bZ4kH6jD@mail.acme-corp.example>
+In-Reply-To: <CAF9x2mQ7uKoQ2mS6xV0aY3jG5cB@mail.acme-corp.example>
+References: <CAF9x2mQ7uKoQ2mS6xV0aY3jG5cB@mail.acme-corp.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi both,
+
+Thanks for making time yesterday. Summary of what we agreed:
+
+1. We hold the current node count through September and revisit after the
+   migration lands.
+2. Dana will pull the storage growth numbers for the last two quarters.
+3. I will draft the budget note for finance by the 22nd.
+
+The dashboard is on the internal wiki if you want the raw figures:
+https://wiki.acme-corp.example/platform/capacity-q3
+
+Shout if I have mangled any of that.
+
+Marcus
+Platform Engineering, Acme Corp

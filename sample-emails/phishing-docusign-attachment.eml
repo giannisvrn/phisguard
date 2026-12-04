@@ -1,0 +1,52 @@
+Return-Path: <billing@docu-sign-review.click>
+Received: from mta-08.docu-sign-review.click (mta-08.docu-sign-review.click [193.42.33.190])
+    by mx1.acme-corp.example (Postfix) with ESMTP id 6D40F3A118
+    for <accounts.payable@acme-corp.example>; Sat, 16 Aug 2025 08:11:52 +0000 (UTC)
+Authentication-Results: mx1.acme-corp.example;
+    spf=fail smtp.mailfrom=docu-sign-review.click;
+    dkim=none;
+    dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=docu-sign-review.click
+From: "DocuSign Electronic Signature" <billing@docu-sign-review.click>
+Reply-To: <documents.review.desk@gmail.com>
+To: Accounts Payable <accounts.payable@acme-corp.example>
+Subject: Completed: Please review and sign - Statement_August_2025
+Date: Sat, 16 Aug 2025 08:11:48 +0000
+Message-ID: <ds-88213-4471@docu-sign-review.click>
+X-Mailer: PHPMailer 6.9.1
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="ds_bound_4471"
+
+--ds_bound_4471
+Content-Type: text/html; charset="utf-8"
+
+<html><body style="font-family:Arial,sans-serif">
+<p>Dear Customer,</p>
+<p>A document has been sent to you for signature. Please review the attached
+statement and sign it immediately. This request expires in 24 hours.</p>
+<p><a href="http://193.42.33.190/docusign/verify?u=accounts.payable@acme-corp.example">https://www.docusign.net/review</a></p>
+<p>Do not share this link. If you do not sign, your account access will be
+suspended and outstanding payments will be reversed.</p>
+<p>DocuSign Electronic Signature Service</p>
+</body></html>
+
+--ds_bound_4471
+Content-Type: application/octet-stream; name="Statement_August_2025.pdf.exe"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Statement_August_2025.pdf.exe"
+
+U0FNUExFLUZJTEUtRk9SLURFVEVDVElPTi1URVNUSU5HLU9OTFkuIFRoaXMgZmlsZSBpcyBpbmVy
+dCBwbGFjZWhvbGRlciB0ZXh0LgpTQU1QTEUtRklMRS1GT1ItREVURUNUSU9OLVRFU1RJTkctT05M
+WS4gVGhpcyBmaWxlIGlzIGluZXJ0IHBsYWNlaG9sZGVyIHRleHQuClNBTVBMRS1GSUxFLUZPUi1E
+RVRFQ1RJT04tVEVTVElORy1PTkxZLiBUaGlzIGZpbGUgaXMgaW5lcnQgcGxhY2Vob2xkZXIgdGV4
+dC4KU0FNUExFLUZJTEUtRk9SLURFVEVDVElPTi1URVNUSU5HLU9OTFkuIFRoaXMgZmlsZSBpcyBp
+bmVydCBwbGFjZWhvbGRlciB0ZXh0Lgo=
+
+--ds_bound_4471
+Content-Type: text/html; name="signature_portal.html"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="signature_portal.html"
+
+PGh0bWw+PGJvZHk+PGgzPlBsYWNlaG9sZGVyIHBhZ2UgZm9yIGRldGVjdGlvbiB0ZXN0aW5nLjwv
+aDM+PC9ib2R5PjwvaHRtbD4=
+
+--ds_bound_4471--

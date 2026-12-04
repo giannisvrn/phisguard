@@ -1,0 +1,126 @@
+# PhishGuard — local stack.
+#
+#   cp .env.example .env
+#   docker compose up --build
+#   open http://localhost:3000
+#
+# Everything optional (threat intelligence, AI) stays off until you set its key; the
+# application is fully functional without any of them.
+
+name: phishguard
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-phishguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-phishguard}
+      POSTGRES_DB: ${POSTGRES_DB:-phishguard}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-phishguard} -d ${POSTGRES_DB:-phishguard}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # Not published by default: nothing outside the compose network needs it.
+    expose:
+      - "5432"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "no"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    expose:
+      - "6379"
+
+  backend:
+    build:
+      context: ./backend
+      target: base
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      SECRET_KEY: "${SECRET_KEY:?set SECRET_KEY in .env — generate one with: openssl rand -base64 48}"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-phishguard}:${POSTGRES_PASSWORD:-phishguard}@db:5432/${POSTGRES_DB:-phishguard}
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      STORAGE_DIR: /app/data/storage
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@phishguard.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-PhishGuard Admin}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      ENABLE_DNS_LOOKUPS: ${ENABLE_DNS_LOOKUPS:-true}
+      RETENTION_DAYS: ${RETENTION_DAYS:-0}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-15728640}
+      # Optional integrations — absent keys simply disable the feature.
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      GOOGLE_SAFE_BROWSING_API_KEY: ${GOOGLE_SAFE_BROWSING_API_KEY:-}
+      URLSCAN_API_KEY: ${URLSCAN_API_KEY:-}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-opus-5}
+    volumes:
+      - email-storage:/app/data/storage
+      # Sample messages are read by the demo seeder.
+      - ./sample-emails:/app/sample-emails:ro
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  worker:
+    build:
+      context: ./backend
+      target: worker
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      SECRET_KEY: "${SECRET_KEY:?set SECRET_KEY in .env}"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-phishguard}:${POSTGRES_PASSWORD:-phishguard}@db:5432/${POSTGRES_DB:-phishguard}
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_DIR: /app/data/storage
+      SEED_DEMO_DATA: "false"
+      ENABLE_DNS_LOOKUPS: ${ENABLE_DNS_LOOKUPS:-true}
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      GOOGLE_SAFE_BROWSING_API_KEY: ${GOOGLE_SAFE_BROWSING_API_KEY:-}
+      URLSCAN_API_KEY: ${URLSCAN_API_KEY:-}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-opus-5}
+    volumes:
+      - email-storage:/app/data/storage
+      - ./sample-emails:/app/sample-emails:ro
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+volumes:
+  postgres-data:
+  redis-data:
+  email-storage:

@@ -1,0 +1,67 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: ['class', '[data-theme="dark"]'],
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        // Every colour is a CSS variable so light mode is a token swap, not a rewrite.
+        bg: 'rgb(var(--bg) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        'surface-2': 'rgb(var(--surface-2) / <alpha-value>)',
+        'surface-3': 'rgb(var(--surface-3) / <alpha-value>)',
+        border: 'rgb(var(--border) / <alpha-value>)',
+        'border-strong': 'rgb(var(--border-strong) / <alpha-value>)',
+        fg: 'rgb(var(--fg) / <alpha-value>)',
+        'fg-muted': 'rgb(var(--fg-muted) / <alpha-value>)',
+        'fg-subtle': 'rgb(var(--fg-subtle) / <alpha-value>)',
+        primary: 'rgb(var(--primary) / <alpha-value>)',
+        'primary-fg': 'rgb(var(--primary-fg) / <alpha-value>)',
+        'primary-dim': 'rgb(var(--primary-dim) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        critical: 'rgb(var(--sev-critical) / <alpha-value>)',
+        high: 'rgb(var(--sev-high) / <alpha-value>)',
+        medium: 'rgb(var(--sev-medium) / <alpha-value>)',
+        low: 'rgb(var(--sev-low) / <alpha-value>)',
+        info: 'rgb(var(--sev-info) / <alpha-value>)',
+        safe: 'rgb(var(--sev-safe) / <alpha-value>)',
+      },
+      fontFamily: {
+        sans: ['"Space Grotesk"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      fontSize: {
+        '2xs': ['0.6875rem', { lineHeight: '1rem' }],
+        xs: ['0.75rem', { lineHeight: '1.125rem' }],
+        sm: ['0.8125rem', { lineHeight: '1.25rem' }],
+        base: ['0.875rem', { lineHeight: '1.375rem' }],
+        md: ['0.9375rem', { lineHeight: '1.5rem' }],
+        lg: ['1.0625rem', { lineHeight: '1.5rem' }],
+        xl: ['1.25rem', { lineHeight: '1.625rem' }],
+        '2xl': ['1.5rem', { lineHeight: '1.875rem' }],
+        '3xl': ['1.875rem', { lineHeight: '2.125rem' }],
+      },
+      borderRadius: { DEFAULT: '3px', md: '4px', lg: '5px', xl: '8px' },
+      boxShadow: {
+        panel: '0 1px 2px rgb(0 0 0 / 0.35)',
+        overlay: '0 16px 44px rgb(0 0 0 / 0.6)',
+      },
+      keyframes: {
+        'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'slide-up': { from: { opacity: '0', transform: 'translateY(6px)' }, to: { opacity: '1', transform: 'none' } },
+        'scale-in': { from: { opacity: '0', transform: 'scale(0.97)' }, to: { opacity: '1', transform: 'none' } },
+        shimmer: { '100%': { transform: 'translateX(100%)' } },
+        'pulse-soft': { '0%,100%': { opacity: '1' }, '50%': { opacity: '0.45' } },
+      },
+      animation: {
+        'fade-in': 'fade-in 150ms ease-out',
+        'slide-up': 'slide-up 180ms ease-out',
+        'scale-in': 'scale-in 150ms ease-out',
+        shimmer: 'shimmer 1.6s infinite',
+        'pulse-soft': 'pulse-soft 1.6s ease-in-out infinite',
+      },
+      gridTemplateColumns: { shell: '248px minmax(0,1fr)' },
+    },
+  },
+  plugins: [],
+}

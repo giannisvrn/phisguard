@@ -1,0 +1,63 @@
+Return-Path: <bounce-4471@news.devweekly.com>
+Received: from mx2.corp-mail.example (mx2.corp-mail.example [198.51.100.24])
+    by mail.acme-corp.example (Postfix) with ESMTPS id 8D2F14A19C
+    for <priya.raman@acme-corp.example>; Tue, 12 Aug 2025 09:14:02 +0000 (UTC)
+Received: from out3.news.devweekly.com (out3.news.devweekly.com [203.0.113.51])
+    by mx2.corp-mail.example (Postfix) with ESMTPS id 1A9C3B2201
+    for <priya.raman@acme-corp.example>; Tue, 12 Aug 2025 09:13:58 +0000 (UTC)
+Authentication-Results: mx2.corp-mail.example;
+    spf=pass (mx2.corp-mail.example: domain of bounce-4471@news.devweekly.com designates 203.0.113.51 as permitted sender) smtp.mailfrom=news.devweekly.com;
+    dkim=pass header.d=devweekly.com header.s=nl2024;
+    dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=devweekly.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=devweekly.com; s=nl2024;
+    t=1755940438; bh=8xQ2mVn1oXvTqL0kZ4pYcRw7aJhEsD3fGbN6uM9iKlA=;
+    h=From:To:Subject:Date;
+    b=WkPz3qL8mNvR2tYcXbA7dFgH1jK5sQ9wE4rT6uI0oP3aZxCvBnM2lKjH8gFdSaQw
+From: Dev Weekly <hello@devweekly.com>
+To: Priya Raman <priya.raman@acme-corp.example>
+Subject: Dev Weekly #312 - Build systems, WASM, and the return of server-side rendering
+Date: Tue, 12 Aug 2025 09:13:55 +0000
+Message-ID: <312.20250812.091355.a41f9@news.devweekly.com>
+List-Unsubscribe: <https://devweekly.com/unsubscribe?token=b2f19ac4>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="----=_Part_312_88213"
+
+------=_Part_312_88213
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dev Weekly #312
+
+Hi Priya,
+
+This week we look at how three large open-source projects rebuilt their
+build pipelines, why WASM adoption is finally picking up outside the
+browser, and a long read on server-side rendering coming back around.
+
+Read this issue: https://devweekly.com/issues/312
+Browse the archive: https://devweekly.com/archive
+
+Thanks for reading,
+The Dev Weekly team
+
+You are receiving this because you subscribed at devweekly.com.
+Unsubscribe: https://devweekly.com/unsubscribe?token=3Db2f19ac4
+
+------=_Part_312_88213
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body style=3D"font-family:Helvetica,Arial,sans-serif;color:#222">
+<h1 style=3D"font-size:20px">Dev Weekly #312</h1>
+<p>Hi Priya,</p>
+<p>This week we look at how three large open-source projects rebuilt their
+build pipelines, why WASM adoption is finally picking up outside the
+browser, and a long read on server-side rendering coming back around.</p>
+<p><a href=3D"https://devweekly.com/issues/312">Read this issue</a></p>
+<p><a href=3D"https://devweekly.com/archive">Browse the archive</a></p>
+<p style=3D"font-size:12px;color:#888">You are receiving this because you
+subscribed at devweekly.com.
+<a href=3D"https://devweekly.com/unsubscribe?token=3Db2f19ac4">Unsubscribe</a></p>
+</body></html>
+
+------=_Part_312_88213--

@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------- design tokens
+   Dark is the default. Light is defined alongside it so the theme is a token swap
+   rather than a redesign; the toggle sets `data-theme` on <html>. */
+@layer base {
+  :root,
+  [data-theme='dark'] {
+    /* A warm neutral ground, not blue-black. The blue-tinted slate every dark
+       dashboard uses is exactly what makes them interchangeable. */
+    --bg: 19 18 17;
+    --surface: 27 25 23;
+    --surface-2: 35 32 30;
+    --surface-3: 47 43 40;
+    --border: 46 42 39;
+    --border-strong: 68 62 56;
+    --fg: 245 242 239;
+    --fg-muted: 168 160 152;
+    --fg-subtle: 124 116 108;
+
+    /* Violet: the one hue that sits outside the entire severity ramp, so brand
+       colour can never be mistaken for a threat signal. Interaction only —
+       links, active navigation, focus, selection. */
+    --primary: 139 124 246;
+    --primary-dim: 76 62 168;
+    --primary-fg: 15 14 13;
+    --accent: 139 124 246;
+
+    --sev-critical: 240 66 79;
+    --sev-high: 249 115 22;
+    --sev-medium: 234 179 8;
+    --sev-low: 56 189 248;
+    --sev-info: 139 148 167;
+    --sev-safe: 34 197 94;
+
+    --tint: 0.13;
+    color-scheme: dark;
+  }
+
+  [data-theme='light'] {
+    /* Warm paper rather than cool grey — the same character, inverted. */
+    --bg: 250 249 247;
+    --surface: 255 255 255;
+    --surface-2: 246 244 241;
+    --surface-3: 237 234 230;
+    --border: 227 222 216;
+    --border-strong: 199 192 184;
+    --fg: 26 24 22;
+    --fg-muted: 92 85 78;
+    --fg-subtle: 131 123 114;
+
+    --primary: 88 60 214;
+    --primary-dim: 209 200 250;
+    --primary-fg: 255 255 255;
+    --accent: 88 60 214;
+
+    --sev-critical: 179 18 29;
+    --sev-high: 194 86 10;
+    --sev-medium: 150 112 10;
+    --sev-low: 30 108 145;
+    --sev-info: 74 85 104;
+    --sev-safe: 20 107 58;
+
+    --tint: 0.09;
+    color-scheme: light;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans text-base antialiased;
+    font-feature-settings: 'ss01' 1, 'ss02' 1, 'cv11' 1;
+  }
+
+  /* Focus is never removed — only restyled. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background: rgb(var(--primary) / 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border-strong));
+    border-radius: 6px;
+    border: 2px solid rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--fg-subtle));
+  }
+
+  /* Numeric columns must not jitter as values change. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.021em;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface border border-border rounded-lg shadow-panel;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between gap-3 px-5 py-3 border-b border-border;
+  }
+
+  /* Micro-labels are monospace, uppercase and widely tracked — a forensic
+     register that separates chrome from content at a glance. */
+  .panel-title {
+    @apply font-mono text-2xs font-medium uppercase text-fg-muted;
+    letter-spacing: 0.11em;
+  }
+
+  .eyebrow {
+    @apply font-mono text-2xs font-medium uppercase text-fg-subtle;
+    letter-spacing: 0.11em;
+  }
+
+  .mono {
+    @apply font-mono text-xs;
+    word-break: break-word;
+  }
+
+  .field-label {
+    @apply block font-mono text-2xs font-medium uppercase text-fg-muted mb-1.5;
+    letter-spacing: 0.09em;
+  }
+
+  .input {
+    @apply w-full h-9 rounded bg-surface-2 border border-border-strong px-3 text-base
+      text-fg placeholder:text-fg-subtle transition-colors
+      hover:border-fg-subtle focus:border-primary
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* The one decorative element in the system: a hairline severity rule that runs
+     the full width of a panel header, tying chrome to meaning. */
+  .rule-accent {
+    @apply h-px w-full;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--sev, var(--primary)) / 0.55),
+      transparent 65%
+    );
+  }
+
+  .link {
+    @apply text-primary hover:underline underline-offset-2 cursor-pointer;
+  }
+
+  /* Severity tint: solid hue for the text, translucent hue for the ground. */
+  .sev-tint {
+    background-color: rgb(var(--sev) / var(--tint));
+    border-color: rgb(var(--sev) / 0.32);
+    color: rgb(var(--sev));
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded bg-surface-2;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--fg) / 0.06),
+      transparent
+    );
+  }
+
+  .table-row-link {
+    @apply cursor-pointer transition-colors hover:bg-surface-3
+      focus-visible:bg-surface-3 focus-visible:outline-none
+      focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* Motion is decoration for anyone who has asked not to see it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

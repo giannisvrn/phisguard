@@ -1,0 +1,38 @@
+Return-Path: <o365-alerts@cdn-msg-delivery.xyz>
+Received: from smtp-relay-9.cdn-msg-delivery.xyz (smtp-relay-9.cdn-msg-delivery.xyz [185.220.101.44])
+    by mx1.acme-corp.example (Postfix) with ESMTP id 4E88C1B770
+    for <dana.whitfield@acme-corp.example>; Thu, 14 Aug 2025 07:02:44 +0000 (UTC)
+Authentication-Results: mx1.acme-corp.example;
+    spf=softfail smtp.mailfrom=cdn-msg-delivery.xyz;
+    dkim=fail header.d=cdn-msg-delivery.xyz header.s=default;
+    dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=cdn-msg-delivery.xyz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cdn-msg-delivery.xyz; s=default;
+    t=1756105364; bh=Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZmdoaQ==;
+    h=From:To:Subject; b=aW52YWxpZHNpZ25hdHVyZWJsb2NrZm9ydGVzdGluZ3B1cnBvc2Vz
+From: "Microsoft 365 Message Center" <o365-alerts@cdn-msg-delivery.xyz>
+Reply-To: "IT Helpdesk" <helpdesk.acme@mailbox-support.click>
+To: Dana Whitfield <dana.whitfield@acme-corp.example>
+Subject: Re: Action needed: 3 messages held in quarantine for dana.whitfield@acme-corp.example
+Date: Thu, 14 Aug 2025 07:02:40 +0000
+Message-ID: <a4f81c22-9e33-4b17-88d2-quarantine@cdn-msg-delivery.xyz>
+X-Mailer: Python-smtplib/3.9
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body style="font-family:Segoe UI,Arial,sans-serif">
+<table width="600" cellpadding="0" cellspacing="0">
+<tr><td>
+<h2>Message Center Notification</h2>
+<p>Hello dana.whitfield@acme-corp.example,</p>
+<p>Our filters have placed <b>3 incoming messages</b> into quarantine for your
+mailbox. These messages will be deleted automatically in <b>24 hours</b> unless
+you review and release them.</p>
+<p>Your password will expire soon. Please re-authenticate to continue receiving
+mail without interruption.</p>
+<p><a href="https://login.microsoftonline.com.auth-verify.cdn-msg-delivery.xyz/common/oauth2/authorize?login_hint=dana.whitfield@acme-corp.example">Review quarantined messages</a></p>
+<p style="display:none">reference id 88213 delivery notification archive</p>
+<hr>
+<p style="font-size:11px;color:#777">Microsoft Corporation, One Microsoft Way,
+Redmond WA 98052. This is an automated notification.</p>
+</td></tr></table>
+</body></html>

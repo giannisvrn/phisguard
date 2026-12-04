@@ -1,0 +1,55 @@
+Return-Path: <noreply@secure-paypa1-verify.tk>
+Received: from vps-4471.hosting-cheap.tk (vps-4471.hosting-cheap.tk [45.155.204.87])
+    by mx1.acme-corp.example (Postfix) with ESMTP id 7C21D9F3A2
+    for <priya.raman@acme-corp.example>; Thu, 14 Aug 2025 03:47:19 +0000 (UTC)
+Authentication-Results: mx1.acme-corp.example;
+    spf=fail (mx1.acme-corp.example: domain of noreply@secure-paypa1-verify.tk does not designate 45.155.204.87 as permitted sender) smtp.mailfrom=secure-paypa1-verify.tk;
+    dkim=none;
+    dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=secure-paypa1-verify.tk
+From: "PayPal Service" <noreply@secure-paypa1-verify.tk>
+Reply-To: <recovery-desk@mail-support-team.top>
+To: priya.raman@acme-corp.example
+Subject: Urgent: Your PayPal account has been limited - action required within 24 hours
+Date: Thu, 14 Aug 2025 03:47:15 +0000
+Message-ID: <20250814034715.7C21D9F3A2@vps-4471.hosting-cheap.tk>
+X-Mailer: PHPMailer 6.8.0 (https://github.com/PHPMailer/PHPMailer)
+X-Priority: 1
+Importance: High
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1_pp_884213"
+
+--b1_pp_884213
+Content-Type: text/plain; charset="utf-8"
+
+Dear Customer,
+
+We have detected unauthorized access to your PayPal account from an
+unrecognized device. As a security precaution your account has been
+limited and some features are currently unavailable.
+
+You must confirm your identity within 24 hours or your account will be
+permanently suspended and any pending payments will be reversed.
+
+Verify your account here:
+http://paypal.com.secure-login-verify.tk/signin?email=priya.raman@acme-corp.example
+
+Failure to comply will result in permanent closure of your account.
+
+PayPal Security Team
+--b1_pp_884213
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We have detected <b>unauthorized access</b> to your PayPal account from an
+unrecognized device. As a security precaution your account has been limited
+and some features are currently unavailable.</p>
+<p>You must confirm your identity <b>within 24 hours</b> or your account will
+be permanently suspended and any pending payments will be reversed.</p>
+<p><a href="http://paypal.com.secure-login-verify.tk/signin?email=priya.raman@acme-corp.example">https://www.paypal.com/signin</a></p>
+<p style="font-size:0px;color:#ffffff">transaction receipt reference archive
+delivery notice statement account summary billing</p>
+<p>Failure to comply will result in permanent closure of your account.</p>
+<p>PayPal Security Team</p>
+</body></html>
+--b1_pp_884213--

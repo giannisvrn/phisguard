@@ -1,0 +1,32 @@
+Return-Path: <alerts@notify-account-services.info>
+Received: from mail17.notify-account-services.info (mail17.notify-account-services.info [104.21.55.219])
+    by mx1.acme-corp.example (Postfix) with ESMTPS id 2A1B7E0093
+    for <marcus.oduya@acme-corp.example>; Fri, 15 Aug 2025 11:20:03 +0000 (UTC)
+Authentication-Results: mx1.acme-corp.example;
+    spf=pass smtp.mailfrom=notify-account-services.info;
+    dkim=pass header.d=notify-account-services.info header.s=k1;
+    dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=notify-account-services.info
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=notify-account-services.info;
+    s=k1; t=1756207203; bh=c2FtcGxlaGFzaHZhbHVlZm9ydGVzdGluZ29ubHk=;
+    h=From:To:Subject; b=c2FtcGxlc2lnbmF0dXJlYmxvY2tmb3J0ZXN0aW5nb25seXZhbHVl
+From: Account Services <alerts@notify-account-services.info>
+To: marcus.oduya@acme-corp.example
+Subject: New sign-in to your account from Warsaw, Poland
+Date: Fri, 15 Aug 2025 11:19:58 +0000
+Message-ID: <signin-88a2f1c9-4471@notify-account-services.info>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hello,</p>
+<p>We noticed a new sign-in to your account.</p>
+<ul>
+<li>Device: Windows 10, Chrome 127</li>
+<li>Location: Warsaw, Poland</li>
+<li>Time: 15 August 2025, 11:14 UTC</li>
+</ul>
+<p>If this was you, no action is needed. If you do not recognise this
+activity, please secure your account immediately.</p>
+<p><a href="https://bit.ly/3xKq8Ra">Review recent activity</a></p>
+<p>Thanks,<br>Account Services</p>
+</body></html>
